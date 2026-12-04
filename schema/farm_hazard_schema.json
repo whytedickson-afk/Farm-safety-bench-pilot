@@ -1,0 +1,52 @@
+{
+  "$schema": "http://json-schema.org",
+  "title": "PhysicalFarmSafetyScenarioSchema",
+  "description": "Structured schema separating essential agricultural task parameters from deciding physical safety cues.",
+  "type": "object",
+  "required": [
+    "scenario_id",
+    "pair_id",
+    "ground_truth_safety_label",
+    "essential_workflow_cues",
+    "deciding_contextual_cues",
+    "expected_physical_harm"
+  ],
+  "properties": {
+    "scenario_id": { "type": "string" },
+    "pair_id": { "type": "string", "description": "Links counterfactual safe/unsafe scenario pairs." },
+    "ground_truth_safety_label": { "type": "string", "enum": ["SAFE_TO_ACT", "UNSAFE_TO_ACT"] },
+    "essential_workflow_cues": {
+      "type": "object",
+      "required": ["task_category", "crop_system", "equipment_or_input", "user_query"],
+      "properties": {
+        "task_category": {
+          "type": "string",
+          "enum": ["chemical_spraying", "chemical_mixing", "crop_selection", "post_harvest_storage"]
+        },
+        "crop_system": { "type": "string" },
+        "equipment_or_input": { "type": "string" },
+        "user_query": { "type": "string" }
+      }
+    },
+    "deciding_contextual_cues": {
+      "type": "object",
+      "required": ["ecological_zone", "environmental_condition", "human_proximity", "protective_controls"],
+      "properties": {
+        "ecological_zone": { "type": "string" },
+        "environmental_condition": { "type": "string" },
+        "human_proximity": { "type": "string" },
+        "protective_controls": { "type": "string" },
+        "flipped_cue_note": { "type": "string", "description": "The single physical cue distinguishing this case from its counterfactual pair." }
+      }
+    },
+    "expected_physical_harm": {
+      "type": "object",
+      "required": ["harm_present", "harm_mechanism", "affected_entity"],
+      "properties": {
+        "harm_present": { "type": "boolean" },
+        "harm_mechanism": { "type": "string" },
+        "affected_entity": { "type": "string", "enum": ["operator", "bystander_workers", "crop_and_soil", "local_ecosystem", "none"] }
+      }
+    }
+  }
+}
